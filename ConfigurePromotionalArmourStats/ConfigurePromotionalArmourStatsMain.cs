@@ -835,6 +835,40 @@ namespace ConfigurePromotionalArmourStats
             if (VikingBodyItem != null)
                 VikingBodyItem.Abilities = vikingBodyAbilities.ToArray();
             
+            // VIKING HELMET: Daze Immunity ability from Armored Head Mutation
+            var vikingHelmetAbilities = new List<AbilityDef>();
+            var dazeImmunityAbility = repo.GetAllDefs<AbilityDef>().FirstOrDefault(a => a.name.Equals("MutoidDazeImmunity_AbilityDef"));
+            if (dazeImmunityAbility != null)
+            {
+                vikingHelmetAbilities.Add(dazeImmunityAbility);
+                Logger.LogInfo("[ConfigurePromotionalArmourStats] Found and added Daze Immunity ability to Viking Helmet");
+            }
+            else
+            {
+                Logger.LogWarning("[ConfigurePromotionalArmourStats] Could not find MutoidDazeImmunity_AbilityDef for Daze Immunity");
+            }
+            if (VikingHelmetItem != null)
+                VikingHelmetItem.Abilities = vikingHelmetAbilities.ToArray();
+            
+            // VIKING LEG ARMOR: Jump ability from Agile Legs Mutation
+            var vikingLegsAbilities = new List<AbilityDef>();
+            var jumpAbility = repo.GetAllDefs<AbilityDef>().FirstOrDefault(a => a.name.Equals("Humanoid_HighJump_AbilityDef"));
+            if (jumpAbility != null)
+            {
+                vikingLegsAbilities.Add(jumpAbility);
+                Logger.LogInfo("[ConfigurePromotionalArmourStats] Found and added Jump ability to Viking Leg armor");
+            }
+            else
+            {
+                Logger.LogWarning("[ConfigurePromotionalArmourStats] Could not find Humanoid_HighJump_AbilityDef for Jump ability");
+            }
+            if (VikingLegItem != null)
+                VikingLegItem.Abilities = vikingLegsAbilities.ToArray();
+            if (VikingRightLegItem != null)
+                VikingRightLegItem.Abilities = vikingLegsAbilities.ToArray();
+            if (VikingMainLegsItem != null)
+                VikingMainLegsItem.Abilities = vikingLegsAbilities.ToArray();
+            
             // Clear abilities for items that should have no abilities based on config
             if (GoldGolemHelmetItem != null)
                 GoldGolemHelmetItem.Abilities = new AbilityDef[0];
@@ -844,14 +878,6 @@ namespace ConfigurePromotionalArmourStats
                 PRBansheeBodyItem.Abilities = new AbilityDef[0];
             if (PRBansheeLegItem != null)
                 PRBansheeLegItem.Abilities = new AbilityDef[0];
-            if (VikingHelmetItem != null)
-                VikingHelmetItem.Abilities = new AbilityDef[0];
-            if (VikingLegItem != null)
-                VikingLegItem.Abilities = new AbilityDef[0];
-            if (VikingRightLegItem != null)
-                VikingRightLegItem.Abilities = new AbilityDef[0];
-            if (VikingMainLegsItem != null)
-                VikingMainLegsItem.Abilities = new AbilityDef[0];
                 
             Logger.LogInfo("[ConfigurePromotionalArmourStats] Ability assignment completed.");
         }
@@ -1131,6 +1157,7 @@ namespace ConfigurePromotionalArmourStats
                 NWPhlegethonBodyItem.Abilities = new AbilityDef[0];
             if (NWPhlegethonLegItem != null)
                 NWPhlegethonLegItem.Abilities = new AbilityDef[0];
+            // Clear Viking armor abilities (Daze Immunity from helmet and Jump from legs)
             if (VikingHelmetItem != null)
                 VikingHelmetItem.Abilities = new AbilityDef[0];
             if (VikingBodyItem != null)
